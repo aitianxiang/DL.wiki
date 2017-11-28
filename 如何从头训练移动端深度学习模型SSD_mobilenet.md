@@ -11,7 +11,7 @@ Welcome to the DL wiki!
 * * * 把前面下载好的数据集解压到ssd_model文件夹内，然后执行第一个文件：
 * * * $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=train -－output_path=object_detection/ssd_model/pascal_train.record
 
-* * * ### 注意，坑来啦：
+* * * 注意，坑来啦：
 * * * 1.1，运行时总是报找不到object_detection.xx路径等一系列问题，不需要修改文件里面内容，如果修改文件，你可能要改一个世纪，你只需要执行下面几条命令即可：
 * * * $ cp object_detection/dataset_tools/create_pascal_tf_record.py ./
 * * * 1.2，你可能会遇到下面的错误：
