@@ -12,13 +12,13 @@ Welcome to the DL wiki!
 
 1，准备record文件
 
-   $ cd models-master/research/
+    $ cd models-master/research/
 
-   $ mkdir object_detection/ssd_model
+    $ mkdir object_detection/ssd_model
 
  把前面下载好的数据集解压到ssd_model文件夹内，然后执行第一个文件：
 
-   $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --
+    $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --
    data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=train -－output_path=object_detection/ssd_model/pascal_train.record
 
 注意，坑来啦：
@@ -46,19 +46,18 @@ Welcome to the DL wiki!
     $ mkdir protoc_3.3
     $ cd protoc_3.3/
     $ wget https://github.com/google/protobuf/releases/download/v3.3.0/protoc-3.3.0-linux-x86_64.zip
-
-   $ ls
-   $ chmod 775 protoc-3.3.0-linux-x86_64.zip
-   $ unzip protoc-3.3.0-linux-x86_64.zip
-   $ cd ..
-   $ pwd
-   $ /home/aitianxiang/deeplearning/ssd_test/models-master/research/protoc_3.3/bin/protoc object_detection/protos/*.proto --python_out=./
+    $ ls
+    $ chmod 775 protoc-3.3.0-linux-x86_64.zip
+    $ unzip protoc-3.3.0-linux-x86_64.zip
+    $ cd ..
+    $ pwd
+    $ /home/aitianxiang/deeplearning/ssd_test/models-master/research/protoc_3.3/bin/protoc object_detection/protos/*.proto --python_out=./
 
  解决完这两个问题就应该可以创建record了
 
  再执行：
 
-   $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=val --output_path=object_detection/ssd_model/pascal_val.record
+    $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=val --output_path=object_detection/ssd_model/pascal_val.record
 
 
    这样在ssd_model下面生成了pascal_train.record和pascal_val.record两个文件
@@ -102,9 +101,8 @@ Welcome to the DL wiki!
 3，开始训练
 
    执行命令：
-
-   $ cp object_detection/train.py ./
-   $ python train.py --train_dir object_detection/train --pipeline_config_path object_detection/ssd_model/ssd_mobilenet_v1_pets.config
+    $ cp object_detection/train.py ./
+    $ python train.py --train_dir object_detection/train --pipeline_config_path object_detection/ssd_model/ssd_mobilenet_v1_pets.config
  坑又来啦～～～
 
  3.1 如果报找不到nets，不需要修改文件里面内容！！！如果修改文件，你可能要改一个世纪，你同样只需要执行下面几条命令即可：
@@ -123,7 +121,7 @@ Welcome to the DL wiki!
 
  执行命令：
 
-   $ cp -rf slim/deployment/ object_detection/
+    $ cp -rf slim/deployment/ object_detection/
 
 3.3 cudnn版本是5.0得升级成5.1，报错如下：
 
@@ -157,8 +155,8 @@ Welcome to the DL wiki!
 
   执行：
 
-   $ cp object_detection/export_inference_graph.py ./
-   $ python export_inference_graph.py --input_type image_tensor --pipeline_config_path object_detection/ssd_model/ssd_mobilenet_v1_pets.config --trained_checkpoint_prefix object_detection/train/model.ckpt-30000 --output_directory object_detection/ssd_model/model/
+    $ cp object_detection/export_inference_graph.py ./
+    $ python export_inference_graph.py --input_type image_tensor --pipeline_config_path object_detection/ssd_model/ssd_mobilenet_v1_pets.config --trained_checkpoint_prefix object_detection/train/model.ckpt-30000 --output_directory object_detection/ssd_model/model/
 
   上面的model.ckpt-30000后面的数字是你训练的步数
 
