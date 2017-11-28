@@ -79,14 +79,14 @@ Welcome to the DL wiki!
       }
       label_map_path: "/home/xxx/models-master/research/object_detection/ssd_model/pascal_label_map.pbtxt"
     }
-   eval_input_reader: {
+    eval_input_reader: {
      tf_record_input_reader {
-     input_path: "/home/xxx/models-master/research/object_detection/ssd_model/pascal_val.record"
+      input_path: "/home/xxx/models-master/research/object_detection/ssd_model/pascal_val.record"
      }
      label_map_path: "/home/xxx/models-master/research/object_detection/ssd_model/pascal_label_map.pbtxt"
      shuffle: false
      num_readers: 1
-   }
+    }
 
    下载ssd_model:http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_11_06_2017.tar.gz
 
@@ -100,8 +100,11 @@ Welcome to the DL wiki!
 3，开始训练
 
    执行命令：
+
     $ cp object_detection/train.py ./
+
     $ python train.py --train_dir object_detection/train --pipeline_config_path object_detection/ssd_model/ssd_mobilenet_v1_pets.config
+
  坑又来啦～～～
 
  3.1 如果报找不到nets，不需要修改文件里面内容！！！如果修改文件，你可能要改一个世纪，你同样只需要执行下面几条命令即可：
@@ -124,7 +127,7 @@ Welcome to the DL wiki!
 
 3.3 cudnn版本是5.0得升级成5.1，报错如下：
 
-   2017-11-28 16:50:31.742369: E tensorflow/stream_executor/cuda/cuda_dnn.cc:352] Loaded runtime CuDNN library: 5005 (compatibility version 5000) but source was compiled with 5110 (compatibility version 5100).  If using a binary install, upgrade your CuDNN library to match.  If building from sources, make sure the library loaded at runtime matches a compatible version specified during compile configuration.
+    2017-11-28 16:50:31.742369: E tensorflow/stream_executor/cuda/cuda_dnn.cc:352] Loaded runtime CuDNN library: 5005 (compatibility version 5000) but source was compiled with 5110 (compatibility version 5100).  If using a binary install, upgrade your CuDNN library to match.  If building from sources, make sure the library loaded at runtime matches a compatible version specified during compile configuration.
     2017-11-28 16:50:31.743057: F tensorflow/core/kernels/conv_ops.cc:671] Check failed: stream->parent()->GetConvolveAlgorithms(&algorithms)
 
 解决办法：
@@ -166,28 +169,28 @@ Welcome to the DL wiki!
      完成后，再次执行上面命令，可以看到object_detection/ssd_model/model/下生成了pb模型
 
      新建labels.txt文件，文件内容如下：
-
-aaaaaaaa
-aeroplane
-bicycle
-bird
-boat
-bottle
-bus
-car
-cat
-chair
-cow
-diningtable
-dog
-horse
-motorbike
-person
-pottedplant
-sheep
-sofa
-train
-tvmonitor
+    
+    aaaaaaaa
+    aeroplane
+    bicycle
+    bird
+    boat
+    bottle
+    bus
+    car
+    cat
+    chair
+    cow
+    diningtable
+    dog
+    horse
+    motorbike
+    person
+    pottedplant
+    sheep
+    sofa
+    train
+    tvmonitor
    第一行随便加几个字符，第二行开始添加name，因为取分类name时是从1开始，而不是0，也可以在java取分类时-1。
 
    最后，把生成的frozen_inference_graph.pb文件和自己创建的.txt文件复制到tensorflow adroid项目中：
