@@ -167,11 +167,11 @@ Welcome to the DL wiki!
 
  4.1 如果出现参数之类的问题我忘记截图了，也可以发邮件找我～
 
-     只记得改了object_detection/exporter.py的401行：optimize_graph=True 改成了optimize_graph=False
+   只记得改了object_detection/exporter.py的401行：optimize_graph=True 改成了optimize_graph=False
 
-     完成后，再次执行上面命令，可以看到object_detection/ssd_model/model/下生成了pb模型
+   完成后，再次执行上面命令，可以看到object_detection/ssd_model/model/下生成了pb模型
 
-     新建labels.txt文件，文件内容如下：
+   新建labels.txt文件，文件内容如下：
     
     aaaaaaaa
     aeroplane
