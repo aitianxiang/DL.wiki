@@ -43,9 +43,10 @@ Welcome to the DL wiki!
 
  如果这串代码报错，说明你的protoc版本不对，或者没有安装protoc，你需要安装protoc3.3，下面是安装代码：
 
-   $ mkdir protoc_3.3
-   $ cd protoc_3.3/
-   $ wget https://github.com/google/protobuf/releases/download/v3.3.0/protoc-3.3.0-linux-x86_64.zip
+    $ mkdir protoc_3.3
+    $ cd protoc_3.3/
+    $ wget https://github.com/google/protobuf/releases/download/v3.3.0/protoc-3.3.0-linux-x86_64.zip
+
    $ ls
    $ chmod 775 protoc-3.3.0-linux-x86_64.zip
    $ unzip protoc-3.3.0-linux-x86_64.zip
