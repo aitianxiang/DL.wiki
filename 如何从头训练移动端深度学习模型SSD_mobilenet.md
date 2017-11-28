@@ -1,7 +1,9 @@
 Welcome to the DL wiki!
-  本文教你在GPU上训练自己的ssd_mobilenet模型，CPU就算了，训练个7天7夜不是梦，如果你非要走CPU，给我发邮件
- （tianxiangai@pku.edu.cn）我教你呀～
+
+  本文教你在GPU上训练自己的ssd_mobilenet模型，CPU就算了，训练个7天7夜不是梦，如果你非要走CPU，给我邮件（tianxiangai@pku.edu.cn）我教你呀～
+
   首先，你得装好你的python，tensorflow以及各种依赖，这里我用的python2.7 tensorflow1.2.1，cuda5.1，依赖就不一一列举了后面遇到坑再说。
+
   model下载：https://codeload.github.com/tensorflow/models/zip/master
   数据集下载：http://cvlab.postech.ac.kr/~mooyeol/pascal_voc_2012/VOCtrainval_11-May-2012.tar（tensorflow官方给出的demo是根据coco数据集训练的pb模型，为了证明从头训练的清白，这里用pascal VOC数据集）
 下面就要开始排坑啦～～
