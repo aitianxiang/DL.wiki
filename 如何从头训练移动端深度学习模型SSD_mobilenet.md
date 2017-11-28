@@ -6,7 +6,8 @@ Welcome to the DL wiki!
 
   model下载：https://codeload.github.com/tensorflow/models/zip/master
 
-  数据集下载：http://cvlab.postech.ac.kr/~mooyeol/pascal_voc_2012/VOCtrainval_11-May-2012.tar（tensorflow官方给出的demo是根据coco数据集训练的pb模型，为了证明从头训练的清白，这里用pascal VOC数据集）
+  数据集下载：http://cvlab.postech.ac.kr/~mooyeol/pascal_voc_2012/VOCtrainval_11-May-2012.tar
+（tensorflow官方给出的demo是根据coco数据集训练的pb模型，为了证明从头训练的清白，这里用pascal VOC数据集）
 
 下面就要开始排坑啦～～
 
@@ -19,7 +20,7 @@ Welcome to the DL wiki!
  把前面下载好的数据集解压到ssd_model文件夹内，然后执行第一个文件：
 
     $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --
-   data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=train -－output_path=object_detection/ssd_model/pascal_train.record
+    data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=train -－output_path=object_detection/ssd_model/pascal_train.record
 
 注意，坑来啦：
 
@@ -29,7 +30,7 @@ Welcome to the DL wiki!
 
  1.2，你可能会遇到下面的错误：
 
-   Traceback (most recent call last):
+    Traceback (most recent call last):
     File "object_detection/dataset_tools/create_pascal_tf_record.py", line 38, in <module>
      from object_detection.utils import label_map_util
     File "/home/wangshanshan/models-master/research/object_detection/utils/label_map_util.py", line 22, in 
@@ -56,6 +57,7 @@ Welcome to the DL wiki!
  解决完这两个问题就应该可以创建record了
 
  再执行：
+
     $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=val --output_path=object_detection/ssd_model/pascal_val.record
 
 
@@ -88,13 +90,14 @@ Welcome to the DL wiki!
      num_readers: 1
     }
 
-   下载ssd_model:http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_11_06_2017.tar.gz
+   下载ssd_model:
+    http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_11_06_2017.tar.gz
 
    下载完成后，解压到object_detection/ssd_model文件夹
 
    解压完成后继续修改object_detection/samples/configs/ssd_mobilenet_v1_pets.config文件，修改内容如下：
 
-   fine_tune_checkpoint: "/home/xxx/models-master/ssd_model/ssd_mobilenet/model.ckpt"//你自己的解压路径
+    fine_tune_checkpoint: "/home/xxx/models-master/ssd_model/ssd_mobilenet/model.ckpt"//你自己的解压路径
 
 
 3，开始训练
