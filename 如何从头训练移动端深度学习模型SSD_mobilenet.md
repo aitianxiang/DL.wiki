@@ -56,7 +56,6 @@ Welcome to the DL wiki!
  解决完这两个问题就应该可以创建record了
 
  再执行：
-
     $ python create_pascal_tf_record.py --label_map_path=object_detection/data/pascal_label_map.pbtxt --data_dir=object_detection/ssd_model/VOCdevkit --year=VOC2012 --set=val --output_path=object_detection/ssd_model/pascal_val.record
 
 
