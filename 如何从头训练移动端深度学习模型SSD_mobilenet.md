@@ -43,15 +43,15 @@ Welcome to the DL wiki!
 
  如果这串代码报错，说明你的protoc版本不对，或者没有安装protoc，你需要安装protoc3.3，下面是安装代码：
 
-   150  mkdir protoc_3.3
-   151  cd protoc_3.3/
-   152  wget https://github.com/google/protobuf/releases/download/v3.3.0/protoc-3.3.0-linux-x86_64.zip
-   153  ls
-   154  chmod 775 protoc-3.3.0-linux-x86_64.zip
-   155  unzip protoc-3.3.0-linux-x86_64.zip
-   156  cd ..
-   157  pwd
-   158  /home/aitianxiang/deeplearning/ssd_test/models-master/research/protoc_3.3/bin/protoc object_detection/protos/*.proto --python_out=./
+   $ mkdir protoc_3.3
+   $ cd protoc_3.3/
+   $ wget https://github.com/google/protobuf/releases/download/v3.3.0/protoc-3.3.0-linux-x86_64.zip
+   $ ls
+   $ chmod 775 protoc-3.3.0-linux-x86_64.zip
+   $ unzip protoc-3.3.0-linux-x86_64.zip
+   $ cd ..
+   $ pwd
+   $ /home/aitianxiang/deeplearning/ssd_test/models-master/research/protoc_3.3/bin/protoc object_detection/protos/*.proto --python_out=./
 
  解决完这两个问题就应该可以创建record了
 
